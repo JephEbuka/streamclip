@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Connecting to StreamClip AI…</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main><div class="wrap">
+    <h1>Finishing sign-in…</h1>
+    <p class="muted">Returning you to StreamClip AI on this computer. If nothing happens,
+      <a id="manual" href="#">continue here</a>.</p>
+  </div></main>
+  <script>
+    // StreamClip runs on the creator's own computer. TikTok only accepts https callback addresses, so
+    // TikTok returns here and this page hands the one-time code and state to the app on localhost.
+    // Only the code/state/error parameters are passed on.
+    (function () {
+      var allowed = ["code", "state", "scopes", "error", "error_description"];
+      var src = new URLSearchParams(window.location.search), out = new URLSearchParams();
+      allowed.forEach(function (k) { if (src.has(k)) out.set(k, src.get(k)); });
+      var target = "http://localhost:3000/api/social/tiktok/callback?" + out.toString();
+      document.getElementById("manual").href = target;
+      window.location.replace(target);
+    })();
+  </script>
+</body>
+</html>
